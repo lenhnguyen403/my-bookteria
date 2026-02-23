@@ -1,0 +1,30 @@
+/*
+ * ApiResponse.java
+ *
+ * Copyright (c) 2025 Nguyen. All rights reserved.
+ * This software is the confidential and proprietary information of Nguyen.
+ */
+
+package com.myapp.post_service.dto;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+/**
+ * ApiResponse.java
+ *
+ * @author Nguyen
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class ApiResponse<T> {
+    int code = 1000;
+
+    String message;
+    T result;
+}

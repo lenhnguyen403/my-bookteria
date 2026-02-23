@@ -1,0 +1,26 @@
+/*
+ * UserProfileRepository.java
+ *
+ * Copyright (c) 2025 Nguyen. All rights reserved.
+ * This software is the confidential and proprietary information of Nguyen.
+ */
+
+package com.myapp.profileservice.repository;
+
+import com.myapp.profileservice.entity.UserProfile;
+import org.springframework.data.neo4j.repository.Neo4jRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * UserProfileRepository.java
+ *
+ * @author Nguyen
+ */
+@Repository
+public interface UserProfileRepository extends Neo4jRepository<UserProfile, String> {
+    Optional<UserProfile> findByUserId(String userId);
+    List<UserProfile> findAllByUsernameLike(String username);
+}
